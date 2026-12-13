@@ -84,7 +84,7 @@ def stats(text):
         "arabic_chars": len(ARABIC_RE.findall(text)),
         "latin_chars": len(LATIN_RE.findall(text)),
         "digits": len(DIGIT_RE.findall(text)),
-        "lines": text.count("\n") + (1 if text else 0),
+        "lines": len(text.splitlines()),
     }
 
 
