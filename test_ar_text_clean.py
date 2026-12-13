@@ -105,5 +105,15 @@ class TestCli(unittest.TestCase):
             os.unlink(path)
 
 
+class TestStatsLines(unittest.TestCase):
+    def test_trailing_newline_not_counted_as_extra_line(self):
+        self.assertEqual(m.stats("hello\n")["lines"], 1)
+
+    def test_counts_all_lines(self):
+        self.assertEqual(m.stats("a\nb\nc")["lines"], 3)
+
+    def test_empty_text_has_no_lines(self):
+        self.assertEqual(m.stats("")["lines"], 0)
+
 if __name__ == "__main__":
     unittest.main()
